@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ApiSentinel</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">API<span>SENTINEL</span></div>
+
+        <div class="nav-label">Workspace</div>
+
+        <a href="dashboard.html" class="nav-link active">▦ <span>Dashboard</span></a>
+        <a href="endpoints.html" class="nav-link">◎ <span>Endpoints</span></a>
+        <a href="history.html" class="nav-link">◷ <span>Monitoring History</span></a>
+
+        <div class="nav-label">Configuration</div>
+        <a href="settings.html" class="nav-link">⚙ <span>Settings</span></a>
+
+        <div class="sidebar-bottom">
+            ApiSentinel v1.0<br>
+            API Monitoring Platform
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 class="page-title">Dashboard Overview</h1>
+                <p class="page-subtitle">
+                    Monitor your APIs and track performance in real time.
+                </p>
+            </div>
+
+            <div class="connection-status">
+                <span class="connection-dot" id="connectionDot"></span>
+                <span id="connectionText">Checking connection...</span>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">◎</div>
+                <div class="stat-label">Total Endpoints</div>
+                <div class="stat-value" id="totalEndpoints">0</div>
+                <div class="stat-description">Registered APIs</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✓</div>
+                <div class="stat-label">Operational</div>
+                <div class="stat-value" id="upEndpoints">0</div>
+                <div class="stat-description">Currently responding</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">!</div>
+                <div class="stat-label">Down Endpoints</div>
+                <div class="stat-value" id="downEndpoints">0</div>
+                <div class="stat-description">Need attention</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">↗</div>
+                <div class="stat-label">Average Response</div>
+                <div class="stat-value" id="averageResponse">0 ms</div>
+                <div class="stat-description">Across latest endpoint checks</div>
+            </div>
+
+        </section>
+
+        <section class="dashboard-grid">
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2 class="panel-title">API Status Distribution</h2>
+                        <p class="panel-subtitle">Current endpoint health</p>
+                    </div>
+                </div>
+
+                <div style="height:260px; position:relative;">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2 class="panel-title">Monitoring Summary</h2>
+                        <p class="panel-subtitle">Current monitoring overview</p>
+                    </div>
+                </div>
+
+                <div style="display:grid; gap:22px;">
+                    <div>
+                        <p class="stat-label">Healthy endpoints</p>
+                        <h2 class="stat-value" id="healthyPercent">0%</h2>
+                    </div>
+
+                    <div>
+                        <p class="stat-label">Unknown endpoints</p>
+                        <h2 class="stat-value" id="unknownEndpoints">0</h2>
+                    </div>
+
+                    <div>
+                        <p class="stat-label">Last dashboard refresh</p>
+                        <h2 style="font-size:14px;margin-top:10px;" id="lastRefresh">--</h2>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2 class="panel-title">Recent Endpoints</h2>
+                    <p class="panel-subtitle">Your registered API endpoints</p>
+                </div>
+
+                <a href="endpoints.html" class="primary-btn">
+                    Manage Endpoints →
+                </a>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ENDPOINT</th>
+                            <th>METHOD</th>
+                            <th>STATUS</th>
+                            <th>RESPONSE TIME</th>
+                            <th>LAST CHECKED</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="endpointTable">
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                Loading endpoints...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
