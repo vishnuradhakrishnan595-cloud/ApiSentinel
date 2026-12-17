@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring History | ApiSentinel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{colors:{shell:'#101114',panel:'#202329',primaryText:'#E8E9EC',secondaryText:'#A7ADB7',accent:'#7898B8',borderDark:'#30343B',orange:'#F97316'}}}}</script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen bg-shell font-sans text-primaryText">
+<div class="min-h-screen lg:flex">
+    <aside class="hidden w-[248px] shrink-0 flex-col border-r border-borderDark bg-[#16181C] px-5 py-7 lg:flex">
+        <a href="dashboard.html" class="mb-10 px-3 text-xl font-extrabold">API<span class="text-orange">SENTINEL</span></a>
+        <p class="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-secondaryText">Workspace</p>
+        <nav class="space-y-1">
+            <a href="dashboard.html" class="nav-link flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-secondaryText"><span>▦</span>Dashboard</a>
+            <a href="endpoints.html" class="nav-link flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-secondaryText"><span>◎</span>Endpoints</a>
+            <a href="history.html" class="nav-link active flex items-center gap-3 rounded-lg border-l-2 border-orange bg-panel px-3 py-3 text-sm font-semibold text-primaryText"><span class="text-orange">◷</span>Monitoring History</a>
+        </nav>
+        <p class="mb-3 mt-7 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-secondaryText">Configuration</p>
+        <a href="settings.html" class="nav-link flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-secondaryText"><span>⚙</span>Settings</a>
+        <a href="guest.html" class="nav-link mt-2 flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-secondaryText"><span>◉</span>Guest Page</a>
+        <div class="mt-auto border-t border-borderDark px-3 pt-5 text-xs leading-6 text-secondaryText"><p class="font-semibold text-primaryText">ApiSentinel v1.0</p><p>API Monitoring Platform</p></div>
+    </aside>
+    <main class="min-w-0 flex-1 px-4 py-5 sm:px-6 lg:px-8 lg:py-8">
+        <header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div><h1 class="text-2xl font-bold sm:text-[28px]">Monitoring History</h1><p class="mt-1 text-sm text-secondaryText">Review checks and response performance.</p></div>
+            <button id="clearHistory" class="w-fit rounded-lg border border-orange/40 px-4 py-2.5 text-sm font-bold text-orange">Clear History</button>
+        </header>
+        <nav class="mb-5 grid grid-cols-5 rounded-xl border border-borderDark bg-panel p-1 lg:hidden"><a href="dashboard.html" class="px-2 py-2 text-center text-lg text-secondaryText">▦</a><a href="endpoints.html" class="px-2 py-2 text-center text-lg text-secondaryText">◎</a><a href="history.html" class="rounded-lg bg-orange px-2 py-2 text-center text-lg text-white">◷</a><a href="settings.html" class="px-2 py-2 text-center text-lg text-secondaryText">⚙</a><a href="guest.html" class="px-2 py-2 text-center text-lg text-secondaryText">◉</a></nav>
+        <section class="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+            <article class="rounded-xl border border-borderDark bg-panel p-4"><p class="text-xs text-secondaryText">Total Checks</p><p id="totalChecks" class="mt-2 text-2xl font-bold">0</p></article>
+            <article class="rounded-xl border border-borderDark bg-panel p-4"><p class="text-xs text-secondaryText">Successful</p><p id="successfulChecks" class="mt-2 text-2xl font-bold text-accent">0</p></article>
+            <article class="rounded-xl border border-borderDark bg-panel p-4"><p class="text-xs text-secondaryText">Failures</p><p id="failedChecks" class="mt-2 text-2xl font-bold text-orange">0</p></article>
+            <article class="rounded-xl border border-borderDark bg-panel p-4"><p class="text-xs text-secondaryText">Average Response</p><p id="historyAverage" class="mt-2 text-2xl font-bold">--</p></article>
+        </section>
+        <section class="mb-5 rounded-xl border border-borderDark bg-panel p-4 sm:p-5">
+            <div class="mb-3 flex items-center justify-between"><div><h2 class="text-sm font-bold">Response Timeline</h2><p class="mt-1 text-xs text-secondaryText">Latest monitoring checks</p></div><select id="historyFilter" class="rounded-lg border border-borderDark bg-shell px-3 py-2 text-xs text-primaryText"><option value="ALL">All statuses</option><option value="UP">Operational</option><option value="DOWN">Down</option></select></div>
+            <div class="relative h-[250px]"><canvas id="historyChart"></canvas></div>
+        </section>
+        <section class="overflow-hidden rounded-xl border border-borderDark bg-panel"><div class="overflow-x-auto"><table class="w-full min-w-[650px] text-left"><thead><tr class="border-b border-borderDark text-[10px] uppercase tracking-wider text-secondaryText"><th class="px-5 py-3">Endpoint</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Response</th><th class="px-4 py-3">Status Code</th><th class="px-5 py-3">Checked</th></tr></thead><tbody id="historyTable"><tr><td colspan="5" class="px-5 py-10 text-center text-sm text-secondaryText">Loading history...</td></tr></tbody></table></div></section>
+    </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="js/api.js"></script><script src="js/app.js"></script><script src="js/history.js"></script>
+</body></html>

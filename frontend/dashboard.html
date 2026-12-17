@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,165 +6,187 @@
     <title>Dashboard | ApiSentinel</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        shell: '#101114',
+                        panel: '#202329',
+                        primaryText: '#E8E9EC',
+                        secondaryText: '#A7ADB7',
+                        accent: '#7898B8',
+                        borderDark: '#30343B',
+                        orange: '#F97316'
+                    }
+                }
+            }
+        }
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
-<div class="layout">
+<body class="min-h-screen bg-shell font-sans text-primaryText">
+    <div class="min-h-screen lg:flex">
+        <aside class="hidden lg:flex w-[248px] shrink-0 flex-col border-r border-borderDark bg-[#16181C] px-5 py-7">
+            <a href="dashboard.html" class="mb-10 px-3 text-xl font-extrabold tracking-tight text-primaryText">
+                API<span class="text-orange">SENTINEL</span>
+            </a>
 
-    <aside class="sidebar">
-        <div class="brand">API<span>SENTINEL</span></div>
-
-        <div class="nav-label">Workspace</div>
-
-        <a href="dashboard.html" class="nav-link active">▦ <span>Dashboard</span></a>
-        <a href="endpoints.html" class="nav-link">◎ <span>Endpoints</span></a>
-        <a href="history.html" class="nav-link">◷ <span>Monitoring History</span></a>
-
-        <div class="nav-label">Configuration</div>
-        <a href="settings.html" class="nav-link">⚙ <span>Settings</span></a>
-
-        <div class="sidebar-bottom">
-            ApiSentinel v1.0<br>
-            API Monitoring Platform
-        </div>
-    </aside>
-
-    <main class="main-content">
-
-        <header class="topbar">
-            <div>
-                <h1 class="page-title">Dashboard Overview</h1>
-                <p class="page-subtitle">
-                    Monitor your APIs and track performance in real time.
-                </p>
-            </div>
-
-            <div class="connection-status">
-                <span class="connection-dot" id="connectionDot"></span>
-                <span id="connectionText">Checking connection...</span>
-            </div>
-        </header>
-
-        <section class="stats-grid">
-
-            <div class="stat-card">
-                <div class="stat-icon">◎</div>
-                <div class="stat-label">Total Endpoints</div>
-                <div class="stat-value" id="totalEndpoints">0</div>
-                <div class="stat-description">Registered APIs</div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-icon">✓</div>
-                <div class="stat-label">Operational</div>
-                <div class="stat-value" id="upEndpoints">0</div>
-                <div class="stat-description">Currently responding</div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-icon">!</div>
-                <div class="stat-label">Down Endpoints</div>
-                <div class="stat-value" id="downEndpoints">0</div>
-                <div class="stat-description">Need attention</div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-icon">↗</div>
-                <div class="stat-label">Average Response</div>
-                <div class="stat-value" id="averageResponse">0 ms</div>
-                <div class="stat-description">Across latest endpoint checks</div>
-            </div>
-
-        </section>
-
-        <section class="dashboard-grid">
-
-            <div class="panel">
-                <div class="panel-heading">
-                    <div>
-                        <h2 class="panel-title">API Status Distribution</h2>
-                        <p class="panel-subtitle">Current endpoint health</p>
-                    </div>
-                </div>
-
-                <div style="height:260px; position:relative;">
-                    <canvas id="statusChart"></canvas>
-                </div>
-            </div>
-
-            <div class="panel">
-                <div class="panel-heading">
-                    <div>
-                        <h2 class="panel-title">Monitoring Summary</h2>
-                        <p class="panel-subtitle">Current monitoring overview</p>
-                    </div>
-                </div>
-
-                <div style="display:grid; gap:22px;">
-                    <div>
-                        <p class="stat-label">Healthy endpoints</p>
-                        <h2 class="stat-value" id="healthyPercent">0%</h2>
-                    </div>
-
-                    <div>
-                        <p class="stat-label">Unknown endpoints</p>
-                        <h2 class="stat-value" id="unknownEndpoints">0</h2>
-                    </div>
-
-                    <div>
-                        <p class="stat-label">Last dashboard refresh</p>
-                        <h2 style="font-size:14px;margin-top:10px;" id="lastRefresh">--</h2>
-                    </div>
-                </div>
-            </div>
-
-        </section>
-
-        <section class="panel">
-            <div class="panel-heading">
-                <div>
-                    <h2 class="panel-title">Recent Endpoints</h2>
-                    <p class="panel-subtitle">Your registered API endpoints</p>
-                </div>
-
-                <a href="endpoints.html" class="primary-btn">
-                    Manage Endpoints →
+            <p class="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-secondaryText">Workspace</p>
+            <nav class="space-y-1">
+                <a href="dashboard.html" class="flex items-center gap-3 rounded-lg border-l-2 border-orange bg-panel px-3 py-3 text-sm font-semibold text-primaryText">
+                    <span class="text-orange">▦</span><span>Dashboard</span>
                 </a>
+                <a href="endpoints.html" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-secondaryText transition hover:bg-panel hover:text-primaryText">
+                    <span>◎</span><span>Endpoints</span>
+                </a>
+                <a href="history.html" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-secondaryText transition hover:bg-panel hover:text-primaryText">
+                    <span>◷</span><span>Monitoring History</span>
+                </a>
+            </nav>
+
+            <p class="mb-3 mt-7 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-secondaryText">Configuration</p>
+            <a href="settings.html" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-secondaryText transition hover:bg-panel hover:text-primaryText">
+                <span>⚙</span><span>Settings</span>
+            </a>
+            <a href="guest.html" class="mt-2 flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-secondaryText transition hover:bg-panel hover:text-primaryText">
+                <span>◉</span><span>Guest Page</span>
+            </a>
+
+            <div class="mt-auto border-t border-borderDark px-3 pt-5 text-xs leading-6 text-secondaryText">
+                <p class="font-semibold text-primaryText">ApiSentinel v1.0</p>
+                <p>API Monitoring Platform</p>
             </div>
+        </aside>
 
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ENDPOINT</th>
-                            <th>METHOD</th>
-                            <th>STATUS</th>
-                            <th>RESPONSE TIME</th>
-                            <th>LAST CHECKED</th>
-                        </tr>
-                    </thead>
+        <main class="min-w-0 flex-1 px-4 py-5 sm:px-6 lg:px-8 lg:py-8">
+            <header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight text-primaryText sm:text-[28px]">Dashboard Overview</h1>
+                    <p class="mt-1 text-sm text-secondaryText">Monitor your APIs and track performance in real time.</p>
+                </div>
 
-                    <tbody id="endpointTable">
-                        <tr>
-                            <td colspan="5" class="empty-state">
-                                Loading endpoints...
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
+                <div class="flex w-fit items-center gap-2 rounded-lg border border-borderDark bg-panel px-3.5 py-2.5 text-xs font-semibold text-secondaryText">
+                    <span class="h-2 w-2 rounded-full bg-orange shadow-[0_0_10px_rgba(249,115,22,0.55)]" id="connectionDot"></span>
+                    <span id="connectionText">Checking connection...</span>
+                </div>
+            </header>
 
-    </main>
-</div>
+            <nav class="mb-5 grid grid-cols-5 rounded-xl border border-borderDark bg-panel p-1 lg:hidden">
+                <a href="dashboard.html" class="rounded-lg bg-orange px-2 py-2 text-center text-lg text-white" aria-label="Dashboard">▦</a>
+                <a href="endpoints.html" class="rounded-lg px-2 py-2 text-center text-lg text-secondaryText" aria-label="Endpoints">◎</a>
+                <a href="history.html" class="rounded-lg px-2 py-2 text-center text-lg text-secondaryText" aria-label="History">◷</a>
+                <a href="settings.html" class="rounded-lg px-2 py-2 text-center text-lg text-secondaryText" aria-label="Settings">⚙</a>
+                <a href="guest.html" class="rounded-lg px-2 py-2 text-center text-lg text-secondaryText" aria-label="Guest">◉</a>
+            </nav>
 
-<div id="toast" class="toast"></div>
+            <section class="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4 xl:gap-5">
+                <article class="rounded-xl border border-borderDark bg-panel p-4 sm:p-5">
+                    <div class="mb-4 grid h-10 w-10 place-items-center rounded-lg bg-accent/15 text-lg text-accent">◎</div>
+                    <p class="text-xs font-medium text-secondaryText sm:text-sm">Total Endpoints</p>
+                    <p class="mt-2 text-2xl font-bold text-primaryText sm:text-3xl" id="totalEndpoints">0</p>
+                    <p class="mt-1 text-[11px] text-secondaryText">Registered APIs</p>
+                </article>
 
-<script src="js/api.js"></script>
-<script src="js/app.js"></script>
-<script src="js/dashboard.js"></script>
+                <article class="rounded-xl border border-borderDark bg-panel p-4 sm:p-5">
+                    <div class="mb-4 grid h-10 w-10 place-items-center rounded-lg bg-[#7898B8]/15 text-lg text-accent">✓</div>
+                    <p class="text-xs font-medium text-secondaryText sm:text-sm">Operational</p>
+                    <p class="mt-2 text-2xl font-bold text-primaryText sm:text-3xl" id="upEndpoints">0</p>
+                    <p class="mt-1 text-[11px] text-secondaryText">Currently responding</p>
+                </article>
 
+                <article class="rounded-xl border border-borderDark bg-panel p-4 sm:p-5">
+                    <div class="mb-4 grid h-10 w-10 place-items-center rounded-lg bg-orange/15 text-lg text-orange">!</div>
+                    <p class="text-xs font-medium text-secondaryText sm:text-sm">Down Endpoints</p>
+                    <p class="mt-2 text-2xl font-bold text-primaryText sm:text-3xl" id="downEndpoints">0</p>
+                    <p class="mt-1 text-[11px] text-secondaryText">Need attention</p>
+                </article>
+
+                <article class="rounded-xl border border-borderDark bg-panel p-4 sm:p-5">
+                    <div class="mb-4 grid h-10 w-10 place-items-center rounded-lg bg-orange/15 text-lg text-orange">↗</div>
+                    <p class="text-xs font-medium text-secondaryText sm:text-sm">Average Response</p>
+                    <p class="mt-2 text-2xl font-bold text-primaryText sm:text-3xl" id="averageResponse">0 ms</p>
+                    <p class="mt-1 text-[11px] text-secondaryText">Across latest checks</p>
+                </article>
+            </section>
+
+            <section class="mb-5 grid gap-5 lg:grid-cols-12">
+                <article class="rounded-xl border border-borderDark bg-panel p-4 sm:p-5 lg:col-span-4">
+                    <div class="mb-4">
+                        <h2 class="text-sm font-bold text-primaryText">API Status Distribution</h2>
+                        <p class="mt-1 text-xs text-secondaryText">Current endpoint health</p>
+                    </div>
+                    <div class="relative h-[240px] sm:h-[260px]">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="rounded-xl border border-borderDark bg-panel p-4 sm:p-5 lg:col-span-8">
+                    <div class="mb-4 flex items-start justify-between">
+                        <div>
+                            <h2 class="text-sm font-bold text-primaryText">Response Performance</h2>
+                            <p class="mt-1 text-xs text-secondaryText">Latest response time by endpoint</p>
+                        </div>
+                        <span class="rounded-md border border-borderDark bg-shell px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-orange">Live</span>
+                    </div>
+                    <div class="relative h-[240px] sm:h-[260px]">
+                        <canvas id="responseChart"></canvas>
+                    </div>
+                </article>
+            </section>
+
+            <section class="mb-5 grid gap-5 md:grid-cols-3">
+                <article class="rounded-xl border border-borderDark bg-panel p-5">
+                    <p class="text-xs font-medium text-secondaryText">Healthy endpoints</p>
+                    <p class="mt-2 text-3xl font-bold text-accent" id="healthyPercent">0%</p>
+                </article>
+                <article class="rounded-xl border border-borderDark bg-panel p-5">
+                    <p class="text-xs font-medium text-secondaryText">Unknown endpoints</p>
+                    <p class="mt-2 text-3xl font-bold text-primaryText" id="unknownEndpoints">0</p>
+                </article>
+                <article class="rounded-xl border border-borderDark bg-panel p-5">
+                    <p class="text-xs font-medium text-secondaryText">Last dashboard refresh</p>
+                    <p class="mt-3 text-sm font-bold text-orange" id="lastRefresh">--</p>
+                </article>
+            </section>
+
+            <section class="overflow-hidden rounded-xl border border-borderDark bg-panel">
+                <div class="flex items-center justify-between gap-3 border-b border-borderDark px-4 py-4 sm:px-5">
+                    <div>
+                        <h2 class="text-sm font-bold text-primaryText">Recent Endpoints</h2>
+                        <p class="mt-1 text-xs text-secondaryText">Your registered API endpoints</p>
+                    </div>
+                    <a href="endpoints.html" class="shrink-0 rounded-lg bg-orange px-3 py-2.5 text-xs font-bold text-white transition hover:bg-[#ea6512]">Manage</a>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[650px] text-left">
+                        <thead>
+                            <tr class="border-b border-borderDark text-[10px] uppercase tracking-wider text-secondaryText">
+                                <th class="px-5 py-3 font-semibold">Endpoint</th>
+                                <th class="px-4 py-3 font-semibold">Method</th>
+                                <th class="px-4 py-3 font-semibold">Status</th>
+                                <th class="px-4 py-3 font-semibold">Response Time</th>
+                                <th class="px-5 py-3 font-semibold">Last Checked</th>
+                            </tr>
+                        </thead>
+                        <tbody id="endpointTable">
+                            <tr>
+                                <td colspan="5" class="px-5 py-10 text-center text-sm text-secondaryText">Loading endpoints...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
 </body>
 </html>

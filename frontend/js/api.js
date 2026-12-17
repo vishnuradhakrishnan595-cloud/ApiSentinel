@@ -1,4 +1,3 @@
-
 const API_URL = "http://127.0.0.1:5000/graphql";
 
 async function graphqlRequest(query, variables = {}) {
@@ -121,5 +120,47 @@ const ApiService = {
 
         const data = await graphqlRequest(mutation, { endpointId });
         return data.deleteEndpoint;
+    },
+
+    async createEndpoint(endpoint) {
+        const mutation = `
+            mutation ($name: String!, $url: String!, $method: String!, $interval: Int) {
+                createEndpoint(name: $name, url: $url, method: $method, interval: $interval) { id }
+            }
+        `;
+        const data = await graphqlRequest(mutation, endpoint);
+        return data.createEndpoint;
+    },
+
+    async toggleEndpoint(endpointId, enabled) {
+        const mutation = `
+            mutation ($endpointId: String!, $enabled: Boolean!) {
+                toggleEndpointMonitoring(endpointId: $endpointId, enabled: $enabled) { id enabled }
+            }
+        `;
+        const data = await graphqlRequest(mutation, { endpointId, enabled });
+        return data.toggleEndpointMonitoring;
+    },
+
+    async getSettings() {
+        const data = await graphqlRequest(`query { settings { defaultInterval requestTimeout autoMonitoring maxHistory } }`);
+        return data.settings;
+    },
+
+    async updateSettings(settings) {
+        const mutation = `
+            mutation ($defaultInterval: Int!, $autoMonitoring: Boolean!) {
+                updateSettings(defaultInterval: $defaultInterval, autoMonitoring: $autoMonitoring) {
+                    defaultInterval autoMonitoring
+                }
+            }
+        `;
+        const data = await graphqlRequest(mutation, settings);
+        return data.updateSettings;
+    },
+
+    async clearHistory() {
+        const data = await graphqlRequest(`mutation { clearMonitoringHistory }`);
+        return data.clearMonitoringHistory;
     }
 };

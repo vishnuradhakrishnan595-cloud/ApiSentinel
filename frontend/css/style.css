@@ -1,18 +1,17 @@
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --primary: #365CF5;
-    --primary-light: #EEF2FF;
-    --navy: #111827;
-    --background: #F5F6FA;
-    --white: #FFFFFF;
-    --text: #202536;
-    --muted: #8991A5;
-    --border: #EAECF1;
-    --green: #16A36A;
-    --red: #E44D5B;
-    --orange: #E99B36;
+    --primary: #7898B8;
+    --primary-light: rgba(120, 152, 184, 0.12);
+    --navy: #16181C;
+    --background: #101114;
+    --white: #202329;
+    --text: #E8E9EC;
+    --muted: #A7ADB7;
+    --border: #30343B;
+    --green: #7898B8;
+    --red: #F97316;
+    --orange: #F97316;
 }
 
 * {
@@ -292,14 +291,11 @@ table {
 
 th {
     color: var(--muted);
-    font-size: 11px;
-    font-weight: 600;
-    padding: 12px;
-    border-bottom: 1px solid var(--border);
-    white-space: nowrap;
+    border-bottom-color: var(--border);
 }
 
 td {
+    border-bottom-color: var(--border);
     font-size: 12px;
     padding: 15px 12px;
     border-bottom: 1px solid #F0F1F5;
@@ -338,7 +334,8 @@ td {
     position: fixed;
     bottom: 25px;
     right: 25px;
-    background: #202536;
+    background: #202329;
+    border: 1px solid #30343B;
     color: white;
     padding: 14px 20px;
     border-radius: 9px;
@@ -356,7 +353,7 @@ td {
 }
 
 .toast-error {
-    background: #C93648;
+    background: #9A4D20;
 }
 
 @media (max-width: 1000px) {

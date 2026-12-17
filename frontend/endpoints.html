@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Endpoints | ApiSentinel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{colors:{shell:'#101114',panel:'#202329',primaryText:'#E8E9EC',secondaryText:'#A7ADB7',accent:'#7898B8',borderDark:'#30343B',orange:'#F97316'}}}}</script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen bg-shell font-sans text-primaryText">
+<div class="min-h-screen lg:flex">
+    <aside class="hidden w-[248px] shrink-0 flex-col border-r border-borderDark bg-[#16181C] px-5 py-7 lg:flex">
+        <a href="dashboard.html" class="mb-10 px-3 text-xl font-extrabold tracking-tight">API<span class="text-orange">SENTINEL</span></a>
+        <p class="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-secondaryText">Workspace</p>
+        <nav class="space-y-1">
+            <a href="dashboard.html" class="nav-link flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-secondaryText"><span>▦</span>Dashboard</a>
+            <a href="endpoints.html" class="nav-link active flex items-center gap-3 rounded-lg border-l-2 border-orange bg-panel px-3 py-3 text-sm font-semibold text-primaryText"><span class="text-orange">◎</span>Endpoints</a>
+            <a href="history.html" class="nav-link flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-secondaryText"><span>◷</span>Monitoring History</a>
+        </nav>
+        <p class="mb-3 mt-7 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-secondaryText">Configuration</p>
+        <a href="settings.html" class="nav-link flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-secondaryText"><span>⚙</span>Settings</a>
+        <a href="guest.html" class="nav-link mt-2 flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-secondaryText"><span>◉</span>Guest Page</a>
+        <div class="mt-auto border-t border-borderDark px-3 pt-5 text-xs leading-6 text-secondaryText"><p class="font-semibold text-primaryText">ApiSentinel v1.0</p><p>API Monitoring Platform</p></div>
+    </aside>
+
+    <main class="min-w-0 flex-1 px-4 py-5 sm:px-6 lg:px-8 lg:py-8">
+        <header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div><h1 class="text-2xl font-bold sm:text-[28px]">Endpoints</h1><p class="mt-1 text-sm text-secondaryText">Manage APIs monitored by ApiSentinel.</p></div>
+            <button id="openAddEndpoint" class="w-fit rounded-lg bg-orange px-4 py-2.5 text-sm font-bold text-white">+ Add Endpoint</button>
+        </header>
+
+        <nav class="mb-5 grid grid-cols-5 rounded-xl border border-borderDark bg-panel p-1 lg:hidden">
+            <a href="dashboard.html" class="rounded-lg px-2 py-2 text-center text-lg text-secondaryText">▦</a>
+            <a href="endpoints.html" class="rounded-lg bg-orange px-2 py-2 text-center text-lg text-white">◎</a>
+            <a href="history.html" class="rounded-lg px-2 py-2 text-center text-lg text-secondaryText">◷</a>
+            <a href="settings.html" class="rounded-lg px-2 py-2 text-center text-lg text-secondaryText">⚙</a>
+            <a href="guest.html" class="rounded-lg px-2 py-2 text-center text-lg text-secondaryText">◉</a>
+        </nav>
+
+        <section class="overflow-hidden rounded-xl border border-borderDark bg-panel">
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-[720px] text-left">
+                    <thead><tr class="border-b border-borderDark text-[10px] uppercase tracking-wider text-secondaryText"><th class="px-5 py-3">Endpoint</th><th class="px-4 py-3">Method</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Response</th><th class="px-4 py-3">Monitoring</th><th class="px-5 py-3 text-right">Actions</th></tr></thead>
+                    <tbody id="endpointTable"><tr><td colspan="6" class="px-5 py-10 text-center text-sm text-secondaryText">Loading endpoints...</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div id="endpointModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+    <form id="endpointForm" class="w-full max-w-lg rounded-xl border border-borderDark bg-panel p-5 shadow-2xl">
+        <div class="mb-5 flex items-center justify-between"><div><h2 class="text-lg font-bold">Add Endpoint</h2><p class="text-xs text-secondaryText">Register a new API for monitoring.</p></div><button type="button" id="closeModal" class="text-2xl text-secondaryText">×</button></div>
+        <div class="grid gap-4 sm:grid-cols-2">
+            <label class="text-xs font-semibold text-secondaryText sm:col-span-2">Name<input id="endpointName" required class="mt-2 w-full rounded-lg border border-borderDark bg-shell px-3 py-2.5 text-sm text-primaryText outline-none focus:border-accent" placeholder="Production API"></label>
+            <label class="text-xs font-semibold text-secondaryText sm:col-span-2">URL<input id="endpointUrl" required type="url" class="mt-2 w-full rounded-lg border border-borderDark bg-shell px-3 py-2.5 text-sm text-primaryText outline-none focus:border-accent" placeholder="https://api.example.com/health"></label>
+            <label class="text-xs font-semibold text-secondaryText">Method<select id="endpointMethod" class="mt-2 w-full rounded-lg border border-borderDark bg-shell px-3 py-2.5 text-sm text-primaryText"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select></label>
+            <label class="text-xs font-semibold text-secondaryText">Interval (seconds)<input id="endpointInterval" type="number" min="10" value="60" class="mt-2 w-full rounded-lg border border-borderDark bg-shell px-3 py-2.5 text-sm text-primaryText"></label>
+        </div>
+        <div class="mt-6 flex justify-end gap-3"><button type="button" id="cancelModal" class="rounded-lg border border-borderDark px-4 py-2.5 text-sm text-secondaryText">Cancel</button><button type="submit" class="rounded-lg bg-orange px-4 py-2.5 text-sm font-bold text-white">Create Endpoint</button></div>
+    </form>
+</div>
+<div id="toast" class="toast"></div>
+<script src="js/api.js"></script><script src="js/app.js"></script><script src="js/endpoints.js"></script>
+</body>
+</html>

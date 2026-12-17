@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest | ApiSentinel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{colors:{shell:'#101114',panel:'#202329',primaryText:'#E8E9EC',secondaryText:'#A7ADB7',accent:'#7898B8',borderDark:'#30343B',orange:'#F97316'}}}}</script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen bg-shell text-primaryText">
+    <main class="mx-auto flex min-h-screen max-w-6xl items-center px-5 py-10">
+        <section class="grid w-full overflow-hidden rounded-2xl border border-borderDark bg-panel md:grid-cols-[1.05fr_.95fr]">
+            <div class="p-7 sm:p-10 lg:p-14">
+                <div class="mb-12 text-2xl font-extrabold">API<span class="text-orange">SENTINEL</span></div>
+                <p class="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-orange">Guest Workspace</p>
+                <h1 class="max-w-md text-4xl font-extrabold leading-tight sm:text-5xl">Monitor every API from one calm dashboard.</h1>
+                <p class="mt-5 max-w-lg text-sm leading-7 text-secondaryText">View endpoint health, response trends, monitoring history, and system settings in a focused workspace.</p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="dashboard.html" class="rounded-lg bg-orange px-5 py-3 text-sm font-bold text-white">Open Dashboard</a>
+                    <a href="endpoints.html" class="rounded-lg border border-borderDark px-5 py-3 text-sm font-bold text-primaryText">Explore Endpoints</a>
+                </div>
+            </div>
+            <div class="border-t border-borderDark bg-[#16181C] p-7 sm:p-10 md:border-l md:border-t-0">
+                <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+                    <a href="dashboard.html" class="group rounded-xl border border-borderDark bg-panel p-5 transition hover:border-accent"><span class="text-2xl text-accent">▦</span><p class="mt-5 font-bold">Dashboard</p><p class="mt-1 text-xs text-secondaryText">Live overview</p></a>
+                    <a href="endpoints.html" class="group rounded-xl border border-borderDark bg-panel p-5 transition hover:border-orange"><span class="text-2xl text-orange">◎</span><p class="mt-5 font-bold">Endpoints</p><p class="mt-1 text-xs text-secondaryText">Manage APIs</p></a>
+                    <a href="history.html" class="group rounded-xl border border-borderDark bg-panel p-5 transition hover:border-accent"><span class="text-2xl text-accent">◷</span><p class="mt-5 font-bold">History</p><p class="mt-1 text-xs text-secondaryText">Review checks</p></a>
+                    <a href="settings.html" class="group rounded-xl border border-borderDark bg-panel p-5 transition hover:border-orange"><span class="text-2xl text-orange">⚙</span><p class="mt-5 font-bold">Settings</p><p class="mt-1 text-xs text-secondaryText">Configure alerts</p></a>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
