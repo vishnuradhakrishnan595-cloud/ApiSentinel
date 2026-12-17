@@ -1,20 +1,15 @@
 
 from datetime import datetime, timezone
-from threading import Lock
+from threading import RLock
 from uuid import uuid4
 
-# In-memory storage (data resets when the backend restarts)
+from config import DEFAULT_SETTINGS
+
 endpoints = {}
 monitoring_history = []
+settings = DEFAULT_SETTINGS.copy()
 
-settings = {
-    "default_interval": 60,
-    "request_timeout": 15,
-    "auto_monitoring": True,
-    "max_history": 500
-}
-
-storage_lock = Lock()
+storage_lock = RLock()
 
 
 def generate_id():
@@ -27,19 +22,18 @@ def get_current_time():
 
 def get_all_endpoints():
     with storage_lock:
-        return list(endpoints.values())
+        return [item.copy() for item in endpoints.values()]
 
 
 def get_endpoint(endpoint_id):
     with storage_lock:
-        return endpoints.get(endpoint_id)
+        endpoint = endpoints.get(endpoint_id)
+        return endpoint.copy() if endpoint else None
 
 
 def create_endpoint(data):
-    endpoint_id = generate_id()
-
     endpoint = {
-        "id": endpoint_id,
+        "id": generate_id(),
         "name": data["name"].strip(),
         "url": data["url"].strip(),
         "method": data.get("method", "GET").upper(),
@@ -49,33 +43,39 @@ def create_endpoint(data):
         "enabled": True,
         "status": "UNKNOWN",
         "response_time": None,
+        "status_code": None,
         "last_checked": None,
         "created_at": get_current_time()
     }
 
     with storage_lock:
-        endpoints[endpoint_id] = endpoint
+        endpoints[endpoint["id"]] = endpoint
 
-    return endpoint
+    return endpoint.copy()
 
 
 def update_endpoint(endpoint_id, data):
+    allowed_fields = {
+        "name", "url", "method", "headers",
+        "body", "interval", "enabled"
+    }
+
     with storage_lock:
         endpoint = endpoints.get(endpoint_id)
 
         if not endpoint:
             return None
 
-        allowed_fields = {
-            "name", "url", "method", "headers",
-            "body", "interval", "enabled"
-        }
-
         for field in allowed_fields:
             if field in data:
-                endpoint[field] = data[field]
+                value = data[field]
 
-        return endpoint
+                if field == "name" and value is not None:
+                    value = value.strip()
+
+                endpoint[field] = value
+
+        return endpoint.copy()
 
 
 def delete_endpoint(endpoint_id):
@@ -83,7 +83,13 @@ def delete_endpoint(endpoint_id):
         return endpoints.pop(endpoint_id, None) is not None
 
 
-def add_monitoring_result(endpoint_id, status, response_time, status_code=None, error=None):
+def add_monitoring_result(
+    endpoint_id,
+    status,
+    response_time,
+    status_code=None,
+    error=None
+):
     record = {
         "id": generate_id(),
         "endpoint_id": endpoint_id,
@@ -102,23 +108,25 @@ def add_monitoring_result(endpoint_id, status, response_time, status_code=None, 
         if endpoint:
             endpoint["status"] = status
             endpoint["response_time"] = response_time
+            endpoint["status_code"] = status_code
             endpoint["last_checked"] = record["checked_at"]
 
-        max_history = settings["max_history"]
-        del monitoring_history[max_history:]
+        del monitoring_history[settings["max_history"]:]
 
-    return record
+    return record.copy()
 
 
 def get_monitoring_history(endpoint_id=None):
     with storage_lock:
+        records = monitoring_history
+
         if endpoint_id:
-            return [
-                item for item in monitoring_history
+            records = [
+                item for item in records
                 if item["endpoint_id"] == endpoint_id
             ]
 
-        return list(monitoring_history)
+        return [item.copy() for item in records]
 
 
 def get_settings():
@@ -136,8 +144,10 @@ def update_settings(data):
 
     with storage_lock:
         for field in allowed_fields:
-            if field in data:
+            if field in data and data[field] is not None:
                 settings[field] = data[field]
+
+        del monitoring_history[settings["max_history"]:]
 
         return settings.copy()
 
@@ -146,3 +156,32 @@ def clear_monitoring_history():
     with storage_lock:
         monitoring_history.clear()
         return True
+
+
+def get_dashboard_stats():
+    with storage_lock:
+        items = list(endpoints.values())
+
+        total = len(items)
+        up = sum(item["status"] == "UP" for item in items)
+        down = sum(item["status"] == "DOWN" for item in items)
+        unknown = total - up - down
+
+        response_times = [
+            item["response_time"]
+            for item in items
+            if item["response_time"] is not None
+        ]
+
+        average = (
+            round(sum(response_times) / len(response_times), 2)
+            if response_times else 0
+        )
+
+        return {
+            "total": total,
+            "up": up,
+            "down": down,
+            "unknown": unknown,
+            "average_response_time": average
+        }
