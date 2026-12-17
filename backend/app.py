@@ -30,7 +30,7 @@ app.add_url_rule(
     view_func=GraphQLView.as_view(
         "graphql_view",
         schema=schema,
-        graphiql=True
+        graphql_ide="graphiql"
     ),
     methods=["GET", "POST"]
 )
