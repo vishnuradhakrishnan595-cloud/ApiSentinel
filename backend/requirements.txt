@@ -1,0 +1,6 @@
+
+Flask
+strawberry-graphql[flask]
+requests
+Flask-Cors
+python-dotenv
